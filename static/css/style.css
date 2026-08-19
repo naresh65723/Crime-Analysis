@@ -1,0 +1,92 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f4f4;
+}
+
+header{
+    background: #1f2937;
+    padding: 18px 40px;
+}
+
+h1{
+
+    font-size:50px;
+    text-align: center;
+    padding: 40px;
+}
+
+nav{
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+nav a{
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover{
+    color: gold;
+}
+
+main{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 74vh;
+}
+
+.container{
+    background-color: #fff;
+    padding: 100px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    width: 700px;
+    height: 350px;
+    text-align: center;
+}
+
+.container h2{
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.buttons{
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.buttons button{
+    width: 220px;
+    height: 55px;
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.crime-btn{
+    background: #FFCCCB;
+}
+
+.crime-btn:hover{
+    background: #1d4ed1;
+    transform: scale(1.05);
+}
+
+

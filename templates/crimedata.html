@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crime Data</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/crime.css') }}">
+</head>
+<body>
+    <h1>Chicago Crime Management System</h1>
+
+    <header>
+        <nav>
+            <a href = "/"> Home </a>
+            <a href = "/dashboard/"> Dashboards </a>
+	    <a href = "/crime/"> Crime Records </a>	
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="form-p">
+            <h2>Crime Management</h2>
+            <div class="form-sections">
+                <div id="form-section">
+                    <input type="hidden" id="id">
+                    <div class="group">
+                        <label for="case_number">Case Number</label>
+                        <input type="text" id="case_number" placeholder="Enter the Case Number">
+                    </div>
+                    <div class="group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date">
+                    </div>
+                    <div class="group">
+                        <label for="block">Block</label>
+                        <input type="text" id="block" placeholder="Enter the Block">
+                    </div>
+                    <div class="group">
+                        <label for="iucr_code">Iucr Code</label>
+                        <input type="number" id="iucr_code" placeholder="Enter the Iucr Code">
+                    </div>
+                    <div class="group">
+                        <label for="primary_type">Primary Type</label>
+                        <input type="text" id="primary_type" placeholder="Enter the Primary Type">
+                    </div>
+                    <div class="group">
+                        <label for="description">Description</label>
+                        <input type="text" id="description" placeholder="Enter the Description">
+                    </div>
+                    <div class="group">
+                        <label for="location_desc">Location Desc</label>
+                        <input type="text" id="location_desc" placeholder="Enter the Location Desc">
+                    </div>
+                    <div class="group">
+                        <label for="arrest">Arrested</label>
+                        <input type="text" id="arrest" placeholder="True or False">
+                    </div>
+                    <div class="group">
+                        <label for="domestic">Domestic</label>
+                        <input type="text" id="domestic" placeholder="True or False">
+                    </div>
+                    <div class="group">
+                        <label for="beat_num">Beat Number</label>
+                        <input type="number" id="beat_num" placeholder="Enter the Beat Number">
+                    </div>
+                    <div class="group">
+                        <label for="district_code">District Code</label>
+                        <input type="number" id="district_code" placeholder="Enter the District Code">
+                    </div>
+                    <div class="group">
+                        <label for="ward_no">Ward Number</label>
+                        <input type="number" id="ward_no" placeholder="Enter the Ward Number">
+                    </div>
+                </div>
+                <div id="form-section">
+                    <div class="group">
+                        <label for="community_code">Community Code</label>
+                        <input type="number" id="community_code" placeholder="Enter the Community Code">
+                    </div>
+                    <div class="group">
+                        <label for="fbi_code">FBI Code</label>
+                        <input type="text" id="fbi_code" placeholder="Enter the FBI Code">
+                    </div>
+                    <div class="group">
+                        <label for="x_coordinate">X Coordinate</label>
+                        <input type="number" id="x_coordinate" placeholder="Enter the X Coordinate">
+                    </div>
+                    <div class="group">
+                        <label for="y_coordinate">Y Coordinate</label>
+                        <input type="number" id="y_coordinate" placeholder="Enter the Y Coordinate">
+                    </div>
+                    <div class="group">
+                        <label for="year">Year</label>
+                        <input type="number" id="year" placeholder="Enter the Year">
+                    </div>
+                    <div class="group">
+                        <label for="date_of_update">Date Of Update</label>
+                        <input type="date" id="date_of_update">
+                    </div>
+                    <div class="group">
+                        <label for="latitude">Latitude</label>
+                        <input type="number" id="latitude" placeholder="Enter the Latitude">
+                    </div>
+                    <div class="group">
+                        <label for="longitude">Longitude</label>
+                        <input type="number" id="longitude" placeholder="Enter the Longitude">
+                    </div>
+                    <div class="group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" placeholder="Enter the Location Coordinates">
+                    </div>
+                    <div class="group">
+                        <label for="Month">Month</label>
+                        <input type="number" id="Month" placeholder="Enter the Month">
+                    </div>
+                    <div class="group">
+                        <label for="Day_of_week">Day Of Week</label>
+                        <input type="text" id="Day_of_week" placeholder="Enter the Day Of Week">
+                    </div>
+                    <div class="group">
+                        <label for="Hour">Hour</label>
+                        <input type="number" id="Hour" placeholder="Enter the Hour">
+                    </div>
+                </div>
+            </div>
+            <div class="button-group">
+                <button id="saveBtn" type="button">Add Crime</button>
+                <button id="clearBtn" type="button" class="clear-btn">Clear</button>
+            </div>
+        </section>
+
+        <section class="table-p">
+            <div class="table-s">
+                <table id="crimeTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Case Number</th>
+                            <th>Date</th>
+                            <th>Block</th>
+                            <th>Iucr Code</th>
+                            <th>Primary Type</th>
+                            <th>Description</th>
+                            <th>Location Desc</th>
+                            <th>Arrest</th>
+                            <th>Domestic</th>
+                            <th>Beat Num</th>
+                            <th>District Code</th>
+                            <th>Ward No</th>
+                            <th>Community Code</th>
+                            <th>FBI Code</th>
+                            <th>X Coordinates</th>
+                            <th>Y Coordinates</th>
+                            <th>Year</th>
+                            <th>Date Of Update</th>
+                            <th>Latitude</th>
+                            <th>Longitude</th>
+                            <th>Location</th>
+                            <th>Month</th>
+                            <th>Day Of Week</th>
+                            <th>Hour</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="crimetable"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='js/crimedata.js') }}"></script>
+</body>
+</html>

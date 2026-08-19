@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head
+    <title></title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <h1>Crime Management System</h1>
+
+    <header>
+        <nav>
+            <a href = "/"> Home </a>
+            <a href = "/dashboard/"> Dashboards </a>
+	    <a href = "/crime/"> Crime Records </a>
+        </nav>
+    </header>
+    <div class="container">
+        <h2>Chicago Crime Analysis Dashboard</h2>
+        <p class="subtitle">Chicago Crime Data Analysis</p>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Total Crimes</h3>
+                <p>{{ crimes }}</p>
+            </div>
+            <div class="card">
+                <h3>Total Arrests</h3>
+                <p>{{ arrests }}</p>
+            </div>
+            <div class="card">
+                <h3>Arrest Rate</h3>
+                <p>{{ arrest_rate }}</p>
+            </div>
+        </div>
+
+        <div class="chart">
+            <h2>Crime Rate Over Years</h2>
+            <img src="{{ url_for('static', filename='plots/crime_rate_over_years.png') }}" alt="Crime Rate Over Years">
+        </div>
+
+        <div class="chart">
+            <h2>Crime Distribution by Category</h2>
+            <img src="{{ url_for('static', filename='plots/crime_category.png') }}" alt="Crime Distribution by Category">
+        </div>
+
+        <div class="chart">
+            <h2>Crime Percentage</h2>
+            <img src="{{ url_for('static', filename='plots/crime_percentage.png') }}" alt="Crime Percentage">
+        </div>
+
+        <div class="chart">
+            <h2>Arrest Rate</h2>
+            <img src="{{ url_for('static', filename='plots/arrest_rate.png') }}" alt="Arrest Rate">
+        </div>
+
+        <div class="chart">
+            <h2>Top Community Areas</h2>
+            <img src="{{ url_for('static', filename='plots/community_area.png') }}" alt="Top Community Areas">
+        </div>
+
+        
+	<div class="chart">
+            <h2>Crime Count by Hour</h2>
+            <img src="{{ url_for('static', filename='plots/crime_rate_by_hours.png') }}" alt="Top 10 Crimes">
+        </div>
+
+        <div class="chart">
+            <h2>Correlation Matrix</h2>
+            <img src="{{ url_for('static', filename='plots/correlation_matrix.png') }}" alt="Correlation Matrix">
+        </div>
+    </div>
+</body>
+</html>
+
